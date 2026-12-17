@@ -24,7 +24,7 @@ data:
 ```
 
 ### Versioning
-- Added `"version": "1.1.0"` to `manifest.json` (required for custom integrations in Home Assistant).
+- Added `"version": "1.1.1"` to `manifest.json` (required for custom integrations in Home Assistant).
 - The version is exposed as `sw_version` on the device and logged at startup (debug level).
 
 ### Fixes
