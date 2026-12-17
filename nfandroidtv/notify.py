@@ -57,6 +57,7 @@ from .const import (
     ATTR_TRANSPARENCY,
     DEFAULT_TIMEOUT,
     DOMAIN,
+    SEND_TIMEOUT,
     URL_DOWNLOAD_TIMEOUT,
     URL_MAX_SIZE,
     VERSION,
@@ -108,6 +109,7 @@ class NFAndroidTVNotifyEntity(NotifyEntity):
         )
         self.entry = entry
         self.client = entry.runtime_data
+        self.client.DEFAULT_TIMEOUT = SEND_TIMEOUT
 
     @override
     def send_message(self, message: str, title: str | None = None) -> None:
@@ -154,6 +156,14 @@ class NFAndroidTVNotifyEntity(NotifyEntity):
             sent = await self.hass.async_add_executor_job(
                 lambda: self.client.send(message=nl2br(message), **kwargs)
             )
+        except requests.exceptions.ReadTimeout:
+            # The TV received the notification but did not answer in time.
+            # The notification is displayed anyway, so this is not a failure.
+            _LOGGER.debug(
+                "Read timeout waiting for %s to answer, notification was sent",
+                self.entry.title,
+            )
+            sent = True
         except (ConnectError, requests.RequestException) as e:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,

@@ -3,7 +3,7 @@
 from enum import StrEnum
 
 DOMAIN: str = "nfandroidtv"
-VERSION: str = "1.1.0"
+VERSION: str = "1.1.1"
 CONF_DURATION = "duration"
 CONF_FONTSIZE = "fontsize"
 CONF_POSITION = "position"
@@ -15,6 +15,7 @@ DATA_HASS_CONFIG = "nfandroid_hass_config"
 
 DEFAULT_NAME = "Android TV / Fire TV"
 DEFAULT_TIMEOUT = 5
+SEND_TIMEOUT = 15  # délai d'attente de la réponse de la TV (secondes)
 
 # Téléchargement des médias depuis une URL http/https
 URL_DOWNLOAD_TIMEOUT = 20
