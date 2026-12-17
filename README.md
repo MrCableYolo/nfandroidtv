@@ -1,4 +1,4 @@
-# Notifications for Android TV / Fire TV: v1.1.0
+# Notifications for Android TV / Fire TV: v1.1.1
 
 ## What's new
 
